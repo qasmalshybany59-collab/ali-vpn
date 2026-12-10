@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d0b">
+<title>Ali VPN</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d0b;color:white;font-family:Arial}
+main{max-width:460px;margin:auto;padding:22px}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;color:#20e68b;font-weight:bold}
+.tag{background:#14271d;color:#20e68b;padding:8px;border-radius:20px}
+h1{text-align:center;margin-top:35px}
+.sub{text-align:center;color:#82928a}
+.stats{display:flex;gap:10px;margin:25px 0}
+.card{flex:1;background:#111b16;padding:17px;border-radius:13px;text-align:center}
+.card strong{display:block;color:#20e68b;margin-top:8px}
+input{width:100%;padding:14px;background:#111b16;border:1px solid #244332;border-radius:12px;color:white;margin:15px 0}
+.item{background:#111b16;border:1px solid #244332;border-radius:13px;padding:14px;margin:10px 0}
+.item strong{color:#20e68b}
+.item small{display:block;color:#82928a;margin:7px 0}
+button{background:#20e68b;color:#07130c;border:0;border-radius:9px;padding:11px 16px;font-weight:bold;cursor:pointer}
+.footer{text-align:center;color:#82928a;margin:35px 0 15px;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="logo">🛡 ALI VPN</div>
+<div class="tag">PROXY CENTER</div>
+</header>
+
+<h1>مركز البروكسيات</h1>
+<p class="sub">اختر البروكسي وافتحه في تيليجرام</p>
+
+<div class="stats">
+<div class="card">البروكسيات<strong id="total">44</strong></div>
+<div class="card">الأنواع<strong>MTProto / SOCKS</strong></div>
+</div>
+
+<input id="search" placeholder="ابحث عن بروكسي..." oninput="render()">
+
+<div id="list"></div>
+
+<div class="footer">
+Ali VPN © 2026<br><br>
+مبرمج التطبيق: علي قاسم
+</div>
+</main>
+
+<script>
+const proxies = [
+["MTProto","https://t.me/proxy?server=mogokoko.mazhol.info.&port=6600&secret=2I25nuNyHw_LQKT_Y7XNKA"],
+["MTProto","https://t.me/proxy?server=Berke.Wikimoon.sale&port=443&secret=7jK5IN_7UWQwKOL2uHjU6sFkbXl3ZWIuY2xvdWRmcm9udC5uZXQ"],
+["MTProto","https://t.me/proxy?server=51.158.201.123&port=443&secret=083fe0c452e2407d835537872f097c54"],
+["MTProto","https://t.me/proxy?server=wave.mtjlpoto.fit&port=443&secret=eeef7017f26c9ecb71ed8d760999294318786170692e6f7a6f6e2e7275"],
+
+["SOCKS","https://t.me/socks?server=83.136.253.143&port=1080"],
+["SOCKS","https://t.me/socks?server=51.222.12.245&port=10084"],
+["SOCKS","https://t.me/socks?server=51.255.213.186&port=1080"],
+["SOCKS","https://t.me/socks?server=98.171.154.23&port=4145"],
+["SOCKS","https://t.me/socks?server=159.89.206.161&port=2434&user=vpn&pass=unlimited"],
+["SOCKS","https://t.me/socks?server=82.196.7.200&port=2434&user=vpn&pass=unlimited"],
+["SOCKS","https://t.me/socks?server=121.169.46.116&port=1090"],
+["SOCKS","https://t.me/socks?server=174.77.111.197&port=4145"],
+["SOCKS","https://t.me/socks?server=206.123.156.199&port=5306"],
+["SOCKS","https://t.me/socks?server=130.49.113.76&port=1085"],
+
+["SOCKS","https://t.me/socks?server=159.65.217.215&port=3128"],
+["SOCKS","https://t.me/socks?server=192.169.236.120&port=50612"],
+["SOCKS","https://t.me/socks?server=220.79.34.109&port=2018"],
+["SOCKS","https://t.me/socks?server=103.47.210.245&port=5555"],
+["SOCKS","https://t.me/socks?server=50.62.35.16&port=48288"],
+["SOCKS","https://t.me/socks?server=69.61.200.104&port=36181"],
+["SOCKS","https://t.me/socks?server=50.62.61.96&port=32226"],
+["SOCKS","https://t.me/socks?server=173.236.183.115&port=16352"],
+["SOCKS","https://t.me/socks?server=208.113.221.58&port=39367"],
+["SOCKS","https://t.me/socks?server=80.211.29.222&port=8975"],
+["SOCKS","https://t.me/socks?server=208.113.155.112&port=15560"],
+["SOCKS","https://t.me/socks?server=64.90.49.3&port=39592"],
+["SOCKS","https://t.me/socks?server=50.116.38.201&port=34585"],
+["SOCKS","https://t.me/socks?server=208.113.155.43&port=15560"],
+["SOCKS","https://t.me/socks?server=192.169.249.15&port=61348"],
+["SOCKS","https://t.me/socks?server=192.169.244.80&port=55728"],
+["SOCKS","https://t.me/socks?server=173.236.182.66&port=13466"],
+["SOCKS","https://t.me/socks?server=45.76.148.90&port=80"],
+["SOCKS","https://t.me/socks?server=66.110.216.105&port=39431"],
+["SOCKS","https://t.me/socks?server=45.79.208.79&port=53281"],
+["SOCKS","https://t.me/socks?server=173.236.181.216&port=63830"],
+["SOCKS","https://t.me/socks?server=173.236.177.98&port=28263"],
+["SOCKS","https://t.me/socks?server=95.179.196.160&port=31846"],
+["SOCKS","https://t.me/socks?server=75.119.204.103&port=39082"],
+["SOCKS","https://t.me/socks?server=166.62.85.161&port=47693"],
+["SOCKS","https://t.me/socks?server=75.119.205.120&port=47807"],
+["SOCKS","https://t.me/socks?server=104.238.99.130&port=55873"],
+["SOCKS","https://t.me/socks?server=166.62.85.224&port=2862"],
+["SOCKS","https://t.me/socks?server=166.62.116.194&port=22136"],
+["SOCKS","https://t.me/socks?server=192.169.236.120&port=17383"]
+];
+
+function render(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const list=document.getElementById("list");
+ list.innerHTML="";
+ let count=0;
+ proxies.forEach((p,i)=>{
+  const name="Proxy "+String(i+1).padStart(2,"0");
+  if(!name.toLowerCase().includes(q)&&!p[0].toLowerCase().includes(q))return;
+  count++;
+  const item=document.createElement("div");
+  item.className="item";
+  const title=document.createElement("strong");
+  title.textContent=name;
+  const type=document.createElement("small");
+  type.textContent="النوع: "+p[0];
+  const status=document.createElement("small");
+  status.textContent="الحالة: غير مفحوص";
+  const btn=document.createElement("button");
+  btn.textContent="فتح في تيليجرام";
+  btn.onclick=()=>{window.location.href=p[1]};
+  item.append(title,type,status,btn);
+  list.appendChild(item);
+ });
+ if(!count)list.textContent="لا توجد نتائج";
+}
+render();
+</script>
+</body>
+</html>
+
