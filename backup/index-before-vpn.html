@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALI VPN</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d0b;color:#fff;font-family:Arial,sans-serif}
+header{text-align:center;padding:25px 15px;background:#101b15;border-bottom:1px solid #244b34}
+.logo{font-size:32px;font-weight:bold;color:#39df86;letter-spacing:3px}
+header p{color:#a8b9ae;font-size:13px}
+main{padding:16px;max-width:600px;margin:auto}
+.card{background:#122019;border:1px solid #244331;border-radius:17px;padding:18px;margin-bottom:15px}
+h2{font-size:19px;color:#52e99a;margin-top:0}
+button{border:0;border-radius:11px;padding:13px;background:#20b968;color:white;font-weight:bold;font-size:15px;width:100%;margin-top:10px}
+button:active{opacity:.7}
+.secondary{background:#203b2b}
+input{width:100%;padding:14px;background:#101a14;border:1px solid #31533d;border-radius:10px;color:white;margin:8px 0 15px;font-size:15px}
+.item{background:#19291f;border:1px solid #294a34;padding:13px;border-radius:12px;margin:10px 0}
+.item strong{color:#67e9a0}
+.small{font-size:12px;color:#aabbb0;line-height:1.8}
+.hidden{display:none}
+.status{color:#f1c76a;font-size:13px;margin-top:10px}
+footer{text-align:center;color:#58dc91;padding:25px;font-size:13px}
+.back{background:#293b30}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">ALI VPN</div>
+ <p>حماية واتصال وخدمات بروكسي</p>
+ <p>مبرمج التطبيق: علي قاسم</p>
+</header>
+
+<main>
+
+<section id="home">
+ <div class="card" style="text-align:center">
+  <h2>مرحباً بك في ALI VPN</h2>
+  <p class="small">اختر القسم الذي تريد استخدامه</p>
+  <button onclick="showPage('servers')">🌍 سيرفرات الدول</button>
+  <button class="secondary" onclick="showPage('telegram')">✈️ بروكسيات تيليجرام</button>
+ </div>
+
+ <div class="card">
+  <h2>حالة VPN</h2>
+  <div id="vpnStatus" class="status">محرك الاتصال قيد التجهيز</div>
+  <button class="secondary" onclick="alert('سيتم تفعيل الاتصال بعد دمج محرك OpenVPN الحقيقي')">تشغيل VPN</button>
+  <p class="small">الاتصال الفعلي يحتاج محرك OpenVPN وصلاحية VPN في أندرويد.</p>
+ </div>
+</section>
+
+<section id="servers" class="hidden">
+ <div class="card">
+  <h2>🌍 سيرفرات VPN Gate</h2>
+  <p class="small">جلب قائمة السيرفرات المجانية المتاحة.</p>
+  <button onclick="loadServers()">تحديث السيرفرات</button>
+  <div id="serverStatus" class="status">اضغط تحديث لجلب السيرفرات</div>
+  <input id="serverSearch" placeholder="ابحث عن دولة أو عنوان IP..." oninput="filterServers()">
+  <div id="serverList"></div>
+ </div>
+ <button class="back" onclick="showPage('home')">رجوع للرئيسية</button>
+</section>
+
+<section id="telegram" class="hidden">
+ <div class="card">
+  <h2>✈️ بروكسيات تيليجرام</h2>
+  <p class="small">اختر نوع البروكسي وابحث عن البروكسي المطلوب.</p>
+  <input id="proxySearch" placeholder="ابحث برقم البروكسي أو نوعه..." oninput="renderProxies()">
+  <div id="proxyList"></div>
+ </div>
+ <button class="back" onclick="showPage('home')">رجوع للرئيسية</button>
+</section>
+
+</main>
+
+<footer>
+ ALI VPN © 2026
+ <br>
+ مبرمج التطبيق: علي قاسم
+</footer>
+
+<script>
+function showPage(page){
+ ['home','servers','telegram'].forEach(p=>{
+  document.getElementById(p).classList.add('hidden');
+ });
+ document.getElementById(page).classList.remove('hidden');
+}
+
+const proxies = [
+ {type:'MTProto',server:'mogokoko.mazhol.info.',port:6600,secret:'2I25nuNyHw_LQKT_Y7XNKA'},
+ {type:'MTProto',server:'Berke.Wikimoon.sale',port:443,secret:'7jK5IN_7UWQwKOL2uHjU6sFkbXl3ZWIuY2xvdWRmcm9udC5uZXQ'},
+ {type:'MTProto',server:'51.158.201.123',port:443,secret:'083fe0c452e2407d835537872f097c54'},
+ {type:'MTProto',server:'wave.mtjlpoto.fit',port:443,secret:'eeef7017f26c9ecb71ed8d760999294318786170692e6f7a6f6e2e7275'},
+
+ ...[
+ ['83.136.253.143',1080],
+ ['51.222.12.245',10084],
+ ['51.255.213.186',1080],
+ ['98.171.154.23',4145],
+ ['159.89.206.161',2434,'vpn','unlimited'],
+ ['82.196.7.200',2434,'vpn','unlimited'],
+ ['121.169.46.116',1090],
+ ['174.77.111.197',4145],
+ ['206.123.156.199',5306],
+ ['130.49.113.76',1085],
+ ['159.65.217.215',3128],
+ ['192.169.236.120',50612],
+ ['220.79.34.109',2018],
+ ['103.47.210.245',5555],
+ ['50.62.35.16',48288],
+ ['69.61.200.104',36181],
+ ['50.62.61.96',32226],
+ ['173.236.183.115',16352],
+ ['208.113.221.58',39367],
+ ['80.211.29.222',8975],
+ ['208.113.155.112',15560],
+ ['64.90.49.3',39592],
+ ['50.116.38.201',34585],
+ ['208.113.155.43',15560],
+ ['192.169.249.15',61348],
+ ['192.169.244.80',55728],
+ ['173.236.182.66',13466],
+ ['45.76.148.90',80],
+ ['66.110.216.105',39431],
+ ['45.79.208.79',53281],
+ ['173.236.181.216',63830],
+ ['173.236.177.98',28263],
+ ['95.179.196.160',31846],
+ ['75.119.204.103',39082],
+ ['166.62.85.161',47693],
+ ['75.119.205.120',47807],
+ ['104.238.99.130',55873],
+ ['166.62.85.224',2862],
+ ['166.62.116.194',22136],
+ ['192.169.236.120',17383]
+ ].map(x=>({type:'SOCKS',server:x[0],port:x[1],user:x[2],pass:x[3]}))
+];
+
+function renderProxies(){
+ const q=document.getElementById('proxySearch').value.toLowerCase();
+ const list=document.getElementById('proxyList');
+ list.innerHTML='';
+ let count=0;
+
+ proxies.forEach((p,i)=>{
+  const name='Proxy '+String(i+1).padStart(2,'0');
+  if(!(name.toLowerCase().includes(q)||p.type.toLowerCase().includes(q)||p.server.toLowerCase().includes(q)))return;
+  count++;
+
+  const div=document.createElement('div');
+  div.className='item';
+
+  const title=document.createElement('strong');
+  title.textContent=name+' - '+p.type;
+
+  const info=document.createElement('p');
+  info.className='small';
+  info.textContent='السيرفر: '+p.server+' | المنفذ: '+p.port+' | الحالة: غير مفحوص';
+
+  const btn=document.createElement('button');
+  btn.textContent='فتح في تيليجرام';
+  btn.onclick=()=>{
+   const params=new URLSearchParams();
+   params.set('server',p.server);
+   params.set('port',p.port);
+   if(p.secret)params.set('secret',p.secret);
+   if(p.user)params.set('user',p.user);
+   if(p.pass)params.set('pass',p.pass);
+   const path=p.type==='MTProto'?'proxy':'socks';
+   window.location.href='https://t.me/'+path+'?'+params.toString();
+  };
+
+  div.append(title,info,btn);
+  list.appendChild(div);
+ });
+
+ if(!count)list.textContent='لا توجد نتائج مطابقة.';
+}
+renderProxies();
+
+let allServers=[];
+
+function parseCSVLine(line){
+ const result=[];
+ let current='',quoted=false;
+ for(let i=0;i<line.length;i++){
+  const c=line[i];
+  if(c==='"'){
+   if(quoted&&line[i+1]==='"'){current+='"';i++;}
+   else quoted=!quoted;
+  }else if(c===','&&!quoted){
+   result.push(current);current='';
+  }else current+=c;
+ }
+ result.push(current);
+ return result;
+}
+
+function countryFlag(code){
+ if(!code||code.length!==2)return '🌐';
+ return String.fromCodePoint(
+  ...code.toUpperCase().split('').map(c=>127397+c.charCodeAt(0))
+ );
+}
+
+function decodeConfig(value){
+ try{
+  const binary=atob(value);
+  const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+ }catch(e){return 'تعذر قراءة الإعداد';}
+}
+
+async function loadServers(){
+ const status=document.getElementById('serverStatus');
+ const list=document.getElementById('serverList');
+ status.textContent='جاري جلب السيرفرات...';
+ list.innerHTML='';
+
+ try{
+  const response=await fetch('https://www.vpngate.net/api/iphone/');
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const csv=await response.text();
+  const lines=csv.split(/\r?\n/);
+  const headerIndex=lines.findIndex(l=>l.startsWith('#HostName,'));
+  if(headerIndex<0)throw new Error('صيغة البيانات غير متوقعة');
+
+  const headers=parseCSVLine(lines[headerIndex].replace(/^#/,''));
+  const rows=lines.slice(headerIndex+1).filter(l=>l.trim()&&!l.startsWith('*'));
+
+  allServers=rows.map(line=>{
+   const values=parseCSVLine(line);
+   const obj={};
+   headers.forEach((h,i)=>obj[h]=values[i]||'');
+   return obj;
+  }).filter(s=>s.OpenVPN_ConfigData_Base64);
+
+  status.textContent='تم جلب '+allServers.length+' سيرفر. اختر سيرفراً لعرض إعداده.';
+  filterServers();
+ }catch(error){
+  status.textContent='تعذر جلب السيرفرات. تحقق من الإنترنت أو أعد المحاولة.';
+  list.innerHTML='<p class="small">قد يمنع اتصال الشبكة أو قيود WebView جلب القائمة مباشرة. سنعالج ذلك في خطوة الربط البرمجي.</p>';
+ }
+}
+
+function filterServers(){
+ const q=document.getElementById('serverSearch').value.toLowerCase();
+ const list=document.getElementById('serverList');
+ list.innerHTML='';
+
+ const filtered=allServers.filter(s=>
+  (s.CountryLong||'').toLowerCase().includes(q)||
+  (s.CountryShort||'').toLowerCase().includes(q)||
+  (s.IP||'').toLowerCase().includes(q)
+ ).slice(0,60);
+
+ filtered.forEach((s)=>{
+  const div=document.createElement('div');
+  div.className='item';
+
+  const title=document.createElement('strong');
+  title.textContent=countryFlag(s.CountryShort)+' '+s.CountryLong;
+
+  const info=document.createElement('p');
+  info.className='small';
+  info.textContent='IP: '+s.IP+' | السرعة: '+Math.round(Number(s.Speed||0)/1000000)+' Mbps | Ping: '+s.Ping+' ms';
+
+  const btn=document.createElement('button');
+  btn.className='secondary';
+  btn.textContent='اختيار السيرفر';
+  btn.onclick=()=>{
+   const config=decodeConfig(s.OpenVPN_ConfigData_Base64);
+   const w=window.open('','_blank');
+   if(w){
+    w.document.write('<pre style="white-space:pre-wrap;word-break:break-all;background:#101a14;color:#fff;padding:15px"></pre>');
+    w.document.querySelector('pre').textContent=config;
+   }else{
+    alert('تم اختيار السيرفر. ربط محرك OpenVPN يأتي بالخطوة التالية.');
+   }
+  };
+
+  div.append(title,info,btn);
+  list.appendChild(div);
+ });
+
+ if(!filtered.length&&allServers.length)list.textContent='لا توجد نتائج مطابقة.';
+}
+</script>
+</body>
+</html>
+
